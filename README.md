@@ -3,9 +3,9 @@
 **A Tableau Public case study using NHS England's open *Appointments in General Practice* data for England, October 2025 – September 2026.**
 
 🔗 **[Interactive dashboard on Tableau Public](https://public.tableau.com/views/WhydopatientsmissGPappointments/Overview)**
-📄 **[Decision and cleaning log](05_writeup/gp-dna-cleaning-decision-log.xlsx)**
+📄 **[Decision and cleaning log](gp-dna-cleaning-decision-log.xlsx)**
 
-![Overview dashboard](04_screenshots/01_overview.png)
+![Overview dashboard](01_overview.png)
 
 ---
 
@@ -52,7 +52,7 @@ DNA rate rises at every step of booking lead time: from **1.8% for same-day book
 *Psychology angle:* the gradient is consistent with **prospective memory** failure, since a longer wait gives more time to forget. It is also consistent with **reduced perceived need**, since symptoms may ease while the patient waits. This is an association only, not proof of either explanation.
 
 ### 2. The lead-time pattern holds within every appointment mode
-![Where to act dashboard](04_screenshots/02_where_to_act.png)
+![Where to act dashboard](02_where_to_act.png)
 
 | Mode | Booked 0–1 days ahead | Booked 28+ days ahead | Gap |
 |---|---|---|---|
@@ -68,7 +68,7 @@ The gradient is steepest for face-to-face appointments, which take the most effo
 Nine ICBs have both a DNA rate above England's and above-median appointment volume. Together they hold 34% of appointments but **41.4% of missed appointments** (6.9m of 16.7m).
 
 ### 4. October is a repeating spike
-The monthly rate peaked at **5.5% in October 2025** and then stayed between 4.4% and 4.7%. To check whether October 2025 was a one-off, I went back to the raw files ([`october_check.py`](analysis/october_check.py)): **October 2024 shows the same spike (5.5%)**. In both years, the share of appointments booked more than 28 days ahead roughly doubled in October (9.1% in 2024 and 9.5% in 2025, compared with about 5% in other months).
+The monthly rate peaked at **5.5% in October 2025** and then stayed between 4.4% and 4.7%. To check whether October 2025 was a one-off, I went back to the raw files ([`october_check.py`](october_check.py)): **October 2024 shows the same spike (5.5%)**. In both years, the share of appointments booked more than 28 days ahead roughly doubled in October (9.1% in 2024 and 9.5% in 2025, compared with about 5% in other months).
 
 Part of the spike therefore reflects a change in the mix of bookings. One plausible reason is autumn vaccination clinics booked weeks in advance, but I have not tested that. The rate for appointments booked less than 28 days ahead also rose in October (5.0% vs about 4.3% in other months), so the change in mix does not explain all of it.
 
@@ -103,14 +103,15 @@ Appointments with other practice staff were missed more often than GP appointmen
 
 ---
 
-## Repo structure
+## Files
 
-```
-analysis/        october_check.py (October 2024 vs 2025 check)
-03_tableau/      .twbx workbook (open in Tableau Public; includes the data extract)
-04_screenshots/  final dashboards; process/ holds QA and filter-test screenshots
-05_writeup/      decision and cleaning log
-```
+| File | What it is |
+|---|---|
+| `why-patients-miss-gp-appointments.twbx` | Tableau workbook (open in Tableau Public; includes the data extract) |
+| `gp-dna-cleaning-decision-log.xlsx` | Decision and cleaning log |
+| `october_check.py` | October 2024 vs 2025 check |
+| `01_overview.png`, `02_where_to_act.png` | Final dashboard screenshots |
+| `qa_*.png`, `filter_test_*.png`, `draft_*.png` | QA, filter-test and draft screenshots |
 
 **Raw data is not in this repo** (12 monthly CSVs, ~1.3 GB). To reproduce, download the sub-ICB location CSVs for October 2025 – September 2026 from NHS England's [Appointments in General Practice](https://nhsd-proxy.openprescribing.net/data-and-information/publications/statistical/appointments-in-general-practice/appointments-in-general-practice-supporting-information) publication.
 
